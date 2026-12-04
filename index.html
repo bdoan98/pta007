@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>PTA Class Toolkit</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b302c;
+      --muted: #64736e;
+      --paper: #f5f7f2;
+      --card: #fff;
+      --line: #dce5dc;
+      --green: #176b55;
+      --green-dark: #10513f;
+      --mint: #e3f2e9;
+      --orange: #e7a45c;
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 92% 3%, #e4efe1 0, transparent 30rem),
+        var(--paper);
+      color: var(--ink);
+    }
+
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .shell { width: min(1050px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    main { padding: 42px 0 70px; }
+    .intro { max-width: 670px; margin-bottom: 30px; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.25rem); letter-spacing: -.065em; line-height: 1.02; }
+    .intro p:last-child { max-width: 540px; margin: 16px 0 0; color: var(--muted); font-size: 1.06rem; line-height: 1.65; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel, .side-card { border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+    .panel { overflow: hidden; box-shadow: 0 16px 44px #1b302c0b; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+    .panel-head h2, .side-card h2 { margin: 0; font-size: 1.08rem; letter-spacing: -.02em; }
+    .tabs { display: flex; padding: 4px; border-radius: 11px; background: var(--paper); }
+    .tab {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 13px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .tab[aria-selected="true"] { background: white; color: var(--green-dark); box-shadow: 0 1px 5px #1b302c15; }
+    .activity { padding: 24px; }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    label { color: var(--muted); font-size: .84rem; font-weight: 700; }
+    select { margin-left: 7px; padding: 8px 30px 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); }
+    .counter { color: var(--muted); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+
+    .flashcard {
+      display: flex;
+      min-height: 250px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 32px;
+      border: 1px solid #d5e8db;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f1f8f2, #e5f2e9);
+      text-align: center;
+      cursor: pointer;
+    }
+    .flashcard:hover { border-color: #9ac6a9; }
+    .card-label { margin: 0 0 15px; color: var(--green); font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .card-text { max-width: 550px; margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.3; }
+    .card-hint { margin: 20px 0 0; color: var(--muted); font-size: .83rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+    .button {
+      min-height: 42px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 750;
+    }
+    .button:hover { border-color: #a9beb0; background: #fbfdfb; }
+    .button.primary { border-color: var(--green); background: var(--green); color: white; }
+    .button.primary:hover { background: var(--green-dark); }
+    .button.mastered[aria-pressed="true"] { border-color: #b6dfc4; background: var(--mint); color: var(--green-dark); }
+    .spacer { flex: 1; }
+    .quiz-question { margin: 5px 0 20px; font-size: 1.35rem; letter-spacing: -.03em; line-height: 1.4; }
+    .answers { display: grid; gap: 10px; }
+    .answer {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+      color: var(--ink);
+      text-align: left;
+      line-height: 1.45;
+    }
+    .answer:hover:not(:disabled) { border-color: #9ac6a9; background: #f8fbf8; }
+    .answer:disabled { cursor: default; opacity: 1; }
+    .answer.correct { border-color: #95c7a6; background: #edf7f0; }
+    .answer.incorrect { border-color: #e5b7a3; background: #fff3ee; }
+    .feedback { min-height: 26px; margin: 14px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .feedback strong { color: var(--green-dark); }
+    [hidden] { display: none !important; }
+
+    aside { display: grid; gap: 14px; }
+    .side-card { padding: 20px; }
+    .side-card h2 { margin-bottom: 14px; }
+    .topic-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .topic-list li { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9rem; }
+    .topic-dot { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: var(--orange); }
+    .progress-number { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -.06em; }
+    .progress-caption { margin: 3px 0 0; color: var(--muted); font-size: .85rem; }
+    .progress-track { height: 7px; margin-top: 15px; overflow: hidden; border-radius: 99px; background: var(--paper); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
+    footer { padding: 18px 0 30px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      main { padding-top: 28px; }
+      .workspace { grid-template-columns: 1fr; }
+      aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 28px, 1050px); }
+      .panel-head { align-items: flex-start; flex-direction: column; padding: 18px; }
+      .tabs { width: 100%; }
+      .tab { flex: 1; }
+      .activity { padding: 18px; }
+      .controls { align-items: flex-start; flex-direction: column; }
+      .flashcard { min-height: 220px; padding: 24px 18px; }
+      aside { grid-template-columns: 1fr; }
+      .actions .spacer { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">PTA</span><span>Class Toolkit</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Study smarter, one concept at a time</p>
+      <h1 id="page-title">Your PTA class,<br>in practice.</h1>
+      <p>Review key concepts with quick flashcards, then check your understanding with a short practice quiz.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-label="Study activities">
+        <div class="panel-head">
+          <h2>Study session</h2>
+          <div class="tabs" role="tablist" aria-label="Choose a study activity">
+            <button class="tab" id="flashcards-tab" type="button" role="tab" aria-selected="true" aria-controls="flashcards-panel">Flashcards</button>
+            <button class="tab" id="quiz-tab" type="button" role="tab" aria-selected="false" aria-controls="quiz-panel" tabindex="-1">Quick quiz</button>
+          </div>
+        </div>
+
+        <div class="activity" id="flashcards-panel" role="tabpanel" aria-labelledby="flashcards-tab">
+          <div class="controls">
+            <label for="topic-select">Topic
+              <select id="topic-select">
+                <option value="all">All topics</option>
+              </select>
+            </label>
+            <span class="counter" id="card-count" aria-live="polite"></span>
+          </div>
+          <button class="flashcard" id="flashcard" type="button" aria-label="Show flashcard answer">
+            <span class="card-label" id="card-label"></span>
+            <span class="card-text" id="card-text"></span>
+            <span class="card-hint" id="card-hint">Tap or press Enter to reveal the answer</span>
+          </button>
+          <div class="actions">
+            <button class="button" id="previous-card" type="button">← Previous</button>
+            <button class="button" id="next-card" type="button">Next →</button>
+            <span class="spacer"></span>
+            <button class="button mastered" id="mastered-button" type="button" aria-pressed="false">☆ Mark mastered</button>
+          </div>
+        </div>
+
+        <div class="activity" id="quiz-panel" role="tabpanel" aria-labelledby="quiz-tab" hidden>
+          <div class="controls">
+            <label for="quiz-topic-select">Topic
+              <select id="quiz-topic-select">
+                <option value="all">All topics</option>
+              </select>
+            </label>
+            <span class="counter" id="quiz-count"></span>
+          </div>
+          <p class="quiz-question" id="quiz-question"></p>
+          <div class="answers" id="quiz-answers"></div>
+          <p class="feedback" id="quiz-feedback" aria-live="polite"></p>
+          <div class="actions">
+            <button class="button primary" id="next-question" type="button">Start quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <aside aria-label="Study overview">
+        <section class="side-card">
+          <h2>Topics in this set</h2>
+          <ul class="topic-list" id="topic-list"></ul>
+        </section>
+        <section class="side-card">
+          <h2>Flashcard progress</h2>
+          <p class="progress-number" id="progress-number">0 / 0</p>
+          <p class="progress-caption">cards marked mastered</p>
+          <div class="progress-track" role="progressbar" aria-label="Flashcards mastered" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="shell">
+    <p>For learning and review only. Follow your program’s curriculum, instructor guidance, and applicable clinical protocols.</p>
+  </footer>
+
+  <script>
+    const cards = [
+      { topic: "Patient mobility", question: "What is the purpose of a gait belt during an assisted transfer?", answer: "It gives the clinician a secure point of contact to help guide and support a patient, when appropriate. Check fit and follow training and facility policy." },
+      { topic: "Patient mobility", question: "What does the term ‘base of support’ describe?", answer: "The area beneath and between the points of contact with a supporting surface. A wider base generally improves stability." },
+      { topic: "Patient mobility", question: "What should you do before beginning a transfer?", answer: "Explain the task, confirm the plan and assistance level, prepare the environment and equipment, and make sure the patient is ready." },
+      { topic: "Vital signs", question: "Why may a PTA monitor vital signs during activity?", answer: "To observe the patient’s response to activity and identify changes that may require modifying or stopping the session and communicating with the supervising PT or care team." },
+      { topic: "Vital signs", question: "What is one important step when measuring blood pressure?", answer: "Use an appropriately sized cuff on a supported arm, with the patient positioned according to your training and the measurement protocol." },
+      { topic: "Vital signs", question: "A patient reports new dizziness during exercise. What is the priority?", answer: "Pause the activity, help the patient get to a safe position, assess and communicate according to the care plan and clinic protocol." },
+      { topic: "Therapeutic exercise", question: "What does ‘range of motion’ (ROM) refer to?", answer: "The amount of movement available at a joint, commonly described in degrees or by the movement performed." },
+      { topic: "Therapeutic exercise", question: "How is active range of motion different from passive range of motion?", answer: "Active ROM is performed by the patient’s own muscle effort. In passive ROM, an external force moves the joint while the patient does not actively produce the movement." },
+      { topic: "Therapeutic exercise", question: "Why is exercise dosage documented?", answer: "Recording details such as sets, repetitions, resistance, duration, and patient response helps communicate what was performed and how the patient tolerated it." },
+      { topic: "Clinical communication", question: "What is the purpose of the SOAP format in documentation?", answer: "It organizes a note into Subjective, Objective, Assessment, and Plan sections, supporting clear and consistent communication." },
+      { topic: "Clinical communication", question: "What should a treatment note include about patient response?", answer: "Relevant, objective observations of tolerance and response, along with any modification, communication, or follow-up required by the care plan and documentation standards." },
+      { topic: "Clinical communication", question: "What should you do if a patient’s presentation changes unexpectedly?", answer: "Prioritize safety, follow the established plan and clinic protocol, and promptly communicate relevant findings to the supervising PT or appropriate care team member." }
+    ];
+
+    const quizQuestions = [
+      { topic: "Patient mobility", question: "Which action best supports a safe transfer?", options: ["Begin quickly before the patient gets tired", "Prepare the environment and confirm the assistance plan", "Ask the patient to hold their breath"], answer: 1, explanation: "Preparing the setup and confirming the plan helps make the transfer safer and more coordinated." },
+      { topic: "Patient mobility", question: "A wider base of support generally contributes to:", options: ["Greater stability", "Less contact with the floor", "A faster heart rate"], answer: 0, explanation: "A wider base of support generally improves stability." },
+      { topic: "Vital signs", question: "A patient reports new dizziness during activity. What should happen first?", options: ["Increase resistance to finish the set", "Pause and help the patient get to a safe position", "Continue without changing the activity"], answer: 1, explanation: "Pause the activity and prioritize safety, then respond according to the plan and clinic protocol." },
+      { topic: "Vital signs", question: "Why monitor a patient’s response to activity?", options: ["To decide whether to skip documentation", "To observe tolerance and identify changes needing a response", "To replace communication with the supervising PT"], answer: 1, explanation: "Monitoring supports decisions about continuing, modifying, or stopping activity and communicating concerns." },
+      { topic: "Therapeutic exercise", question: "During passive ROM, the movement is primarily produced by:", options: ["The patient’s active muscle effort", "An external force", "A balance reaction"], answer: 1, explanation: "Passive ROM is performed by an external force while the patient does not actively produce the movement." },
+      { topic: "Therapeutic exercise", question: "Which set of details best describes exercise dosage?", options: ["Sets, repetitions, resistance, and duration", "Room number and appointment time", "Only the exercise name"], answer: 0, explanation: "Dosage details help communicate what was performed and how the patient tolerated it." },
+      { topic: "Clinical communication", question: "In SOAP documentation, what does the ‘O’ stand for?", options: ["Outcome", "Objective", "Observation plan"], answer: 1, explanation: "SOAP stands for Subjective, Objective, Assessment, and Plan." },
+      { topic: "Clinical communication", question: "An unexpected change in presentation should prompt you to:", options: ["Ignore it if the session is nearly finished", "Prioritize safety and communicate according to protocol", "Change the plan without telling anyone"], answer: 1, explanation: "Prioritize safety and promptly communicate relevant findings to the supervising PT or care team." }
+    ];
+
+    const topics = [...new Set(cards.map(card => card.topic))];
+    const topicSelect = document.querySelector("#topic-select");
+    const quizTopicSelect = document.querySelector("#quiz-topic-select");
+    const flashcard = document.querySelector("#flashcard");
+    const cardText = document.querySelector("#card-text");
+    const cardLabel = document.querySelector("#card-label");
+    const cardHint = document.querySelector("#card-hint");
+    const masteredButton = document.querySelector("#mastered-button");
+    const mastered = new Set();
+    let activeCards = [...cards];
+    let cardIndex = 0;
+    let showingAnswer = false;
+    let activeQuiz = [];
+    let quizIndex = -1;
+    let quizScore = 0;
+    let answered = false;
+
+    for (const topic of topics) {
+      for (const select of [topicSelect, quizTopicSelect]) {
+        const option = document.createElement("option");
+        option.value = topic;
+        option.textContent = topic;
+        select.append(option);
+      }
+      const item = document.createElement("li");
+      item.innerHTML = '<span class="topic-dot" aria-hidden="true"></span>';
+      item.append(document.createTextNode(topic));
+      document.querySelector("#topic-list").append(item);
+    }
+
+    function updateProgress() {
+      const count = activeCards.filter(card => mastered.has(card)).length;
+      document.querySelector("#progress-number").textContent = `${count} / ${activeCards.length}`;
+      const bar = document.querySelector("#progress-bar");
+      bar.setAttribute("aria-valuemax", activeCards.length);
+      bar.setAttribute("aria-valuenow", count);
+      document.querySelector("#progress-fill").style.width = `${activeCards.length ? count / activeCards.length * 100 : 0}%`;
+      masteredButton.setAttribute("aria-pressed", String(mastered.has(activeCards[cardIndex])));
+      masteredButton.textContent = mastered.has(activeCards[cardIndex]) ? "★ Mastered" : "☆ Mark mastered";
+    }
+
+    function renderCard() {
+      const card = activeCards[cardIndex];
+      showingAnswer = false;
+      cardLabel.textContent = card.topic;
+      cardText.textContent = card.question;
+      cardHint.textContent = "Tap or press Enter to reveal the answer";
+      flashcard.setAttribute("aria-label", `Question: ${card.question}. Show answer.`);
+      document.querySelector("#card-count").textContent = `${cardIndex + 1} of ${activeCards.length}`;
+      document.querySelector("#previous-card").disabled = cardIndex === 0;
+      document.querySelector("#next-card").disabled = cardIndex === activeCards.length - 1;
+      updateProgress();
+    }
+
+    function setCardTopic() {
+      activeCards = topicSelect.value === "all" ? [...cards] : cards.filter(card => card.topic === topicSelect.value);
+      cardIndex = 0;
+      renderCard();
+    }
+
+    function renderQuiz() {
+      const question = activeQuiz[quizIndex];
+      const answers = document.querySelector("#quiz-answers");
+      const feedback = document.querySelector("#quiz-feedback");
+      answers.replaceChildren();
+      feedback.textContent = "";
+      document.querySelector("#quiz-count").textContent = `Question ${quizIndex + 1} of ${activeQuiz.length} · Score ${quizScore}`;
+      document.querySelector("#quiz-question").textContent = question.question;
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = option;
+        button.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          const correct = index === question.answer;
+          if (correct) quizScore += 1;
+          [...answers.children].forEach((answer, answerIndex) => {
+            answer.disabled = true;
+            if (answerIndex === question.answer) answer.classList.add("correct");
+          });
+          if (!correct) button.classList.add("incorrect");
+          const result = document.createElement("strong");
+          result.textContent = correct ? "Correct!" : "Not quite.";
+          feedback.replaceChildren(result, document.createTextNode(` ${question.explanation}`));
+          const nextQuestion = document.querySelector("#next-question");
+          nextQuestion.textContent = quizIndex === activeQuiz.length - 1 ? "Try again" : "Next question";
+          nextQuestion.disabled = false;
+          document.querySelector("#quiz-count").textContent = `Question ${quizIndex + 1} of ${activeQuiz.length} · Score ${quizScore}`;
+        });
+        answers.append(button);
+      });
+      answered = false;
+      document.querySelector("#next-question").textContent = "Choose an answer";
+      document.querySelector("#next-question").disabled = true;
+    }
+
+    function startQuiz() {
+      const topic = quizTopicSelect.value;
+      activeQuiz = (topic === "all" ? [...quizQuestions] : quizQuestions.filter(question => question.topic === topic))
+        .sort(() => Math.random() - 0.5);
+      quizIndex = 0;
+      quizScore = 0;
+      document.querySelector("#next-question").disabled = false;
+      renderQuiz();
+    }
+
+    topicSelect.addEventListener("change", setCardTopic);
+    quizTopicSelect.addEventListener("change", () => {
+      quizIndex = -1;
+      document.querySelector("#quiz-question").textContent = "Choose a topic, then start a fresh quiz.";
+      document.querySelector("#quiz-answers").replaceChildren();
+      document.querySelector("#quiz-feedback").textContent = "";
+      document.querySelector("#quiz-count").textContent = "";
+      document.querySelector("#next-question").textContent = "Start quiz";
+      document.querySelector("#next-question").disabled = false;
+    });
+    flashcard.addEventListener("click", () => {
+      showingAnswer = !showingAnswer;
+      const card = activeCards[cardIndex];
+      cardText.textContent = showingAnswer ? card.answer : card.question;
+      cardHint.textContent = showingAnswer ? "Tap or press Enter to see the question" : "Tap or press Enter to reveal the answer";
+      flashcard.setAttribute("aria-label", `${showingAnswer ? "Answer" : "Question"}: ${showingAnswer ? card.answer : card.question}.`);
+    });
+    document.querySelector("#previous-card").addEventListener("click", () => {
+      if (cardIndex > 0) { cardIndex -= 1; renderCard(); }
+    });
+    document.querySelector("#next-card").addEventListener("click", () => {
+      if (cardIndex < activeCards.length - 1) { cardIndex += 1; renderCard(); }
+    });
+    masteredButton.addEventListener("click", () => {
+      const card = activeCards[cardIndex];
+      if (mastered.has(card)) mastered.delete(card);
+      else mastered.add(card);
+      updateProgress();
+    });
+    document.querySelector("#next-question").addEventListener("click", () => {
+      if (quizIndex < 0 || quizIndex === activeQuiz.length - 1) {
+        startQuiz();
+      } else if (answered) {
+        quizIndex += 1;
+        document.querySelector("#next-question").disabled = false;
+        renderQuiz();
+      }
+    });
+
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item, itemIndex) => {
+          item.setAttribute("aria-selected", String(itemIndex === index));
+          item.tabIndex = itemIndex === index ? 0 : -1;
+          document.querySelector(`#${item.getAttribute("aria-controls")}`).hidden = itemIndex !== index;
+        });
+      });
+      tab.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+          next.focus();
+          next.click();
+        }
+      });
+    });
+
+    renderCard();
+    document.querySelector("#quiz-question").textContent = "Pick a topic and start a quiz to test your understanding.";
+  </script>
+</body>
+</html>
